@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/pranavdamera/gridguard/actions/workflows/ci.yml/badge.svg)](https://github.com/pranavdamera/gridguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 
 **Open-source spatial intelligence and anomaly detection for distributed solar.**
 
@@ -371,7 +371,7 @@ make lint          # ruff, black, eslint, tsc
 Covers real-data channel resolution and unit handling, timezone derivation,
 missing-value policy, temporal splits, the no-leakage constraint, conformal
 calibration and coverage, spatial logic, fault injection, provenance, artifact
-loading, and API contracts. CI runs the Python suite on 3.11 and 3.12 plus the
+loading, and API contracts. CI runs the Python suite on 3.12 and 3.13 plus the
 frontend lint/typecheck/build.
 
 ---

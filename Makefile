@@ -1,4 +1,4 @@
-.PHONY: install install-experiments lint format test \
+.PHONY: install install-experiments lock lint format test \
         build-artifacts build-real build-synthetic data-real \
         api web diagnostics demo \
         docker-build docker-up docker-down clean
@@ -7,12 +7,22 @@
 # Setup
 # ---------------------------------------------------------------------------
 
+# Installs from the lockfiles, so a local build resolves exactly the versions
+# the reported results were produced with. requirements-dev.lock already
+# includes the experiments extra.
 install:
-	pip install -e ".[dev]"
+	pip install -r requirements-dev.lock
+	pip install --no-deps -e .
 	cd web && npm ci
 
 install-experiments:
-	pip install -e ".[experiments]"
+	pip install -r requirements-dev.lock
+	pip install --no-deps -e .
+
+# Re-resolve the locks after changing dependencies in pyproject.toml.
+lock:
+	uv pip compile pyproject.toml --universal --python-version 3.12 -o requirements.lock
+	uv pip compile pyproject.toml --extra dev --extra experiments --universal --python-version 3.12 -o requirements-dev.lock
 
 # ---------------------------------------------------------------------------
 # Quality gates — the same checks CI runs
