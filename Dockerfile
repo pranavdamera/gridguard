@@ -11,7 +11,7 @@
 # ---------------------------------------------------------------------------
 # base — runtime dependencies and the installed package
 # ---------------------------------------------------------------------------
-FROM python:3.11-slim AS base
+FROM python:3.12-slim AS base
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -24,11 +24,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Dependency layer, cached until pyproject.toml itself changes. tomllib is in
-# the 3.11 standard library, so this needs nothing installed to run.
-COPY pyproject.toml ./
-RUN python -c "import tomllib,pathlib;p=pathlib.Path('pyproject.toml');d=tomllib.loads(p.read_text())['project']['dependencies'];pathlib.Path('/tmp/requirements.txt').write_text(chr(10).join(d))" \
- && pip install -r /tmp/requirements.txt
+# Dependency layer, cached until the lock changes. requirements.lock pins the
+# exact runtime versions every reported result was built with, and is generated
+# from pyproject.toml, so the dependency set is still never restated by hand.
+COPY requirements.lock ./
+RUN pip install -r requirements.lock
 
 # Source, entry points, the site registry, and the curated measured telemetry.
 # Shipping data/curated means the image runs the real-data pipeline with no

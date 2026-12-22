@@ -44,12 +44,9 @@ import pandas as pd
 from gridguard.data.faults import FaultEvent, FaultType, apply_faults, build_evaluation_scenario
 from gridguard.data.provenance import DatasetProvenance
 from gridguard.data.schema import validate_canonical
-from gridguard.sites.registry import SYNTHETIC_DISCLAIMER, Site
+from gridguard.sites.metadata import SYNTHETIC_DISCLAIMER, UTC_OFFSET_HOURS, Site
 
 logger = logging.getLogger(__name__)
-
-#: Fixed offset for the DMV region's local standard time (EST).
-UTC_OFFSET_HOURS = -5
 
 #: Default simulated period.
 #:

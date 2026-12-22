@@ -22,7 +22,8 @@ services:
 
     buildCommand: |
       pip install --upgrade pip
-      pip install -e .
+      pip install -r requirements.lock
+      pip install --no-deps -e .
       python scripts/build_artifacts.py
 
     startCommand: uvicorn gridguard.api.main:app --host 0.0.0.0 --port $PORT

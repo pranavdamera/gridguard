@@ -46,7 +46,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, RegressorMixin
 
-from gridguard.sites.registry import Site
+from gridguard.sites.metadata import Site
 
 logger = logging.getLogger(__name__)
 
