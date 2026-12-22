@@ -1,0 +1,3 @@
+@AGENTS.md
+
+Default role for this repository is independent reviewer unless explicitly assigned implementation. Inspect the ticket and diff against the base commit. No file edits in review mode. For each material issue give file and line, a minimal reproducer, expected versus actual behavior and a regression test. Separate verified findings from hypotheses. If none, state what remains untested. Skip stylistic rewrites.
