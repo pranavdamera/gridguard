@@ -80,14 +80,7 @@ diagnostics:
 	python experiments/run_diagnostics.py
 
 demo:
-	@echo "GridGuard — run these in separate terminals:"
-	@echo ""
-	@echo "  make build-artifacts   (once: builds models + calibration + manifest)"
-	@echo "  make api               -> http://localhost:8000/docs"
-	@echo "  make web               -> http://localhost:3000"
-	@echo ""
-	@echo "  Optional research diagnostics:"
-	@echo "  make diagnostics       -> artifacts/reports/diagnostics/"
+	@PYTHONPATH=src python3 -m gridguard.scheduling --solar-loss --summary
 
 # ---------------------------------------------------------------------------
 # Docker

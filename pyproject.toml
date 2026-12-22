@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gridguard"
 version = "0.1.0"
-description = "Solar asset fault detection and energy forecasting"
+description = "Power-constrained batch scheduling replay and solar telemetry tools"
 requires-python = ">=3.12"
 dependencies = [
     "pandas>=2.1,<4",
