@@ -21,63 +21,19 @@ and spatial neighbour logic all operate on a single uniform collection, while
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
 
 from gridguard.domain.asset import Asset, AssetKind, AssetTree
+from gridguard.sites.metadata import REAL_DATA_NOTE as REAL_DATA_NOTE
+from gridguard.sites.metadata import SYNTHETIC_DISCLAIMER as SYNTHETIC_DISCLAIMER
+from gridguard.sites.metadata import Site as Site
 
 _REPO_ROOT = Path(__file__).parent.parent.parent.parent  # src/gridguard/sites/ -> repo root
 _SITES_CSV = _REPO_ROOT / "config" / "sites.csv"
 _ASSETS_CSV = _REPO_ROOT / "config" / "assets.csv"
-
-#: Shown wherever synthetic data is presented to a human.
-SYNTHETIC_DISCLAIMER = (
-    "Simulated demonstration data. Institution names and approximate locations "
-    "are used for illustrative purposes. This is not measured operational data "
-    "from these institutions."
-)
-
-#: Shown wherever measured data is presented to a human.
-REAL_DATA_NOTE = (
-    "Measured photovoltaic telemetry from NREL PVDAQ, distributed via the "
-    "Open Energy Data Initiative (OEDI) data lake."
-)
-
-
-@dataclass(frozen=True)
-class Site:
-    """One monitored PV asset."""
-
-    site_id: str
-    name: str
-    region: str
-    data_mode: str  # "real" | "synthetic"
-    latitude: float
-    longitude: float
-    capacity_kw: float
-    elevation_m: float = 0.0
-    capacity_basis: str = ""
-    tilt_deg: float | None = None
-    azimuth_deg: float | None = None
-    source_system_id: int | None = None
-    notes: str = field(default="")
-
-    @property
-    def is_real(self) -> bool:
-        return self.data_mode == "real"
-
-    @property
-    def disclaimer(self) -> str:
-        """The provenance statement that must accompany this site in any UI."""
-        return REAL_DATA_NOTE if self.is_real else SYNTHETIC_DISCLAIMER
-
-    @property
-    def has_mount_geometry(self) -> bool:
-        """Whether tilt and azimuth are known, so a physics model can be run."""
-        return self.tilt_deg is not None and self.azimuth_deg is not None
 
 
 def _optional_float(value: object) -> float | None:

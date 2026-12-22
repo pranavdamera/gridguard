@@ -33,8 +33,7 @@ from gridguard.data.schema import (
     resample_to_interval,
     validate_canonical,
 )
-from gridguard.data.synthetic import UTC_OFFSET_HOURS, generate_site_telemetry
-from gridguard.sites.registry import Site, get_site
+from gridguard.sites.metadata import UTC_OFFSET_HOURS, Site
 
 logger = logging.getLogger(__name__)
 
@@ -223,7 +222,7 @@ class SyntheticDMVSource(DataSource):
         demo: bool = False,
         **kwargs,
     ) -> tuple[pd.DataFrame, DatasetProvenance]:
-        from gridguard.data.synthetic import DEFAULT_END, DEFAULT_START
+        from gridguard.data.synthetic import DEFAULT_END, DEFAULT_START, generate_site_telemetry
 
         return generate_site_telemetry(
             site,
@@ -268,6 +267,8 @@ def load_site_data(
 
     Pass ``use_cache=False`` to skip 1 and 2 and force a refresh.
     """
+    from gridguard.sites.registry import get_site
+
     site = get_site(site_id)
     cache_dir = Path(cache_dir or settings.data_processed_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
