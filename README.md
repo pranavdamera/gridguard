@@ -95,6 +95,38 @@ equals arrival plus runtime plus slack.
 | Embedding | 4 | 1 | 16 | 25 | 30 |
 | Preprocessing | 8 | 0 | 16 | 15 | 15 |
 
+## Solar forecast baselines
+
+Run this experiment separately from the synthetic scheduler. With the Python
+dependencies installed, fetch two public NREL/OEDI PVDAQ ground-array days
+once into the ignored cache. Run the final command offline as often as needed.
+
+```sh
+d=data/raw/pvdaq4902
+mkdir -p "$d"
+base=https://oedi-data-lake.s3.amazonaws.com/pvdaq/parquet
+curl -fsS "$base/metrics/metrics__system_4902__part000.parquet" -o "$d/metrics.parquet"
+for i in 1 2; do
+  curl -fsS "$base/pvdata/system_id=4902/year=2017/month=6/day=$i/system_4902__date_2017_06_0$i.snappy.000.parquet" -o "$d/2017-06-0$i.parquet"
+done
+python -m gridguard.forecast "$d/metrics.parquet" "$d/2017-06-01.parquet" "$d/2017-06-02.parquet"
+```
+
+The report includes input checksums, fallback counts and mean absolute
+error in kW at 48 horizons. The first local day supplies history. Each
+subsequent issue time must leave four hours for evaluation. For example,
+the five-minute forecast issued at 17:00 UTC predicts the interval ending
+at 17:05. Persistence uses the reading ending at 17:00. The seasonal baseline
+uses the reading ending at 17:05 the previous day.
+
+We treat each minute stamp as the start of its minute and assume publication
+at the end of the five-minute interval. This is a modeling assumption.
+The loader checks fixed UTC−5 against both timestamp columns, applies channel
+scaling and clips negative readings to zero. All five minutes must be valid.
+Missing seasonal values fall back to persistence. Missing current observations
+give a zero persistence forecast. Missing targets are excluded for both methods.
+The two-day example checks plumbing only. It cannot establish general accuracy.
+
 ## Data and migration
 
 The original checkout is recoverable at Git commit `8e0c83b`. Its three
@@ -112,7 +144,7 @@ timestamps before any use.
 python scripts/download_data.py --site-id nist_ground --start 2017-01-01 --end 2017-12-31
 ```
 
-The January 1 object responded to HEAD. Full 2017 coverage and matching
+Raw 2017 samples from January 1 and June 1–2 confirm the fixed UTC−5 offset. Full 2017 coverage and matching
 DOM prices remain unverified. Credit NREL/OEDI for the
 [PVDAQ public datasets](https://data.openei.org/submissions/4568)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
